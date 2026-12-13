@@ -1,196 +1,46 @@
-🥋 Placar BJJ Family
+# 🥋 Placar BJJ Family — Desktop Offline (2 Telas)
 
+Aplicativo desktop **100% offline** em **React 19 + TypeScript + Vite + Tailwind CSS + Electron**, desenvolvido para competições internas e externas da **BJJ Family – Escola de Jiu-Jitsu**.
 
+## Funcionalidades (v1)
 
-Sistema de placar digital desenvolvido para competições internas e externas da BJJ Family – Escola de Jiu-Jitsu.
+- **Duas Telas Sincronizadas em Tempo Real (Electron IPC)**:
+  - **Tela 1 (Controle do Juiz)**: placar, nomes centralizados, botões `+2/+3/+4` e `-2/-3/-4` com trava pré-Play, cronômetro de `2`, `3` e `5` minutos, Play/Pause, fase da luta, checks rápidos (`✓`) para empate/finalização, avanço para `Próxima Luta` / `Próxima Chave` e gestão de chaves.
+  - **Tela 2 (Placar TV / Projetor)**: logo grande e evidente no centro, nomes e placares dos dois atletas, destaque `VENCEDOR` em `#FF6A0D`, relógio compacto e fase da luta (abre automaticamente em tela cheia no segundo monitor quando conectado).
+- **100% Offline e Instalável**:
+  - Tailwind compilado localmente, fonte **Oswald** local, logos locais, alerta sonoro `alerta_fim_luta.mp3` local e instalador **Windows NSIS (`.exe`)** pronto em `release-builds/`.
+  - Dados das chaves persistidos automaticamente em disco (sobrevivem a fechamento do app e reinício do PC).
+- **Chaveamento Espelhado (CBJJE / IBJJF + Absoluto)**:
+  - Chaves de **2 a 8 competidores** (incluindo regra de 3 atletas `Semifinal 1`/`Semifinal 2`, 2 bronzes automáticos em 4 atletas e Disputa de 3º Lugar em 5+).
+  - **Absoluto** (Livre e Cruzador) para **2 a 16 competidores**, BYEs simétricos, sorteio de ordem e importação automática de medalhistas.
+  - Edição de nomes preservando placares, vencedores e pódio já registrados.
+- **Portabilidade `.bjjfamily` (Windows ↔ Mac)**:
+  - **Baixar chave de luta** / **Importar chave de luta** em arquivo único `.bjjfamily` com seleção de chaves, modo substituir/adicionar e opção de zerar resultados ao transferir para outro tatame.
+- **Impressão Oficial do Campeonato em PDF (100% Offline)**:
+  - Sempre imprime a chave inicial limpa, com cabeçalho e logo, orientações a atletas/pais/convidados, chaves espelhadas em ordem (**A4 Paisagem automático** para 9–16 atletas), regras de W.O./conduta e assinatura vetorial **Abraão Falcão — Faixa Preta 2º Grau (CBJJE • IBJJF)**.
 
+## Comandos
 
+```bash
+# Instalar dependências
+npm install
 
-📋 Sobre o Projeto
+# Rodar em modo desenvolvimento (Vite + Electron 2 telas)
+npm run dev
 
+# Executar todos os testes unitários e de integração
+npm test
 
+# Gerar build de produção web/assets offline
+npm run build
 
-O Placar BJJ Family é uma aplicação web leve e responsiva projetada para exibição em televisores, projetores ou monitores durante eventos de Jiu-Jitsu.
+# Gerar instalador Windows (.exe NSIS em release-builds/)
+npm run dist:win
 
+# Gerar instalador macOS (.dmg/.zip - executar em um Mac)
+npm run dist:mac
+```
 
+## Fluxo de Desenvolvimento e AI SDD
 
-O sistema permite controle em tempo real da pontuação dos atletas e do tempo de luta, oferecendo uma interface simples, visual e intuitiva.
-
-
-
-Este projeto foi adaptado e reestruturado com base no repositório original disponível em:
-
-👉 https://github.com/andrepfdev/placar-bjjcompetidor
-
-
-
-🚀 Funcionalidades
-
-
-
-✅ Controle de pontuação para dois atletas
-
-
-✅ Cronômetro com opções de:
-
-
-
-2 minutos
-
-
-
-3 minutos
-
-
-
-5 minutos
-
-
-
-✅ Pausar / Retomar cronômetro
-
-
-✅ Alerta sonoro pra quando acaba o tempo
-
-
-✅ Modo tela cheia
-
-
-✅ Reiniciar placar
-
-
-✅ Identificação visual da escola (logo personalizada)
-
-
-✅ Código-fonte disponível para download
-
-
-
-🖥️ Tecnologias Utilizadas
-
-
-
-HTML5
-
-
-
-CSS3
-
-
-
-JavaScript
-
-
-
-Alpine.js
-
-
-
-TailwindCSS
-
-
-
-Font Awesome
-
-
-
-📦 Instalação e Uso
-
-1️⃣ Download
-
-
-
-Baixe o projeto em formato .zip ou clone o repositório:
-
-
-
-git clone https://github.com/Valmeida26/placar-bjj-family.git
-
-2️⃣ Executar
-
-
-
-Extraia os arquivos (se baixado em .zip)
-
-
-
-Acesse a pasta do projeto:
-
-
-
-placar-bjj-family
-
-
-
-Abra o arquivo index.html no navegador de sua preferência.
-
-
-
-💡 Sugestão:
-
-Utilize a função Tela Duplicada do Windows para exibir o placar em um segundo monitor ou TV durante os eventos.
-
-
-
-🧩 Estrutura do Projeto
-
-placar-bjj-family/
-
-│
-
-├── index.html
-
-├── css/
-
-├── js/
-
-├── img/
-
-└── node\_modules/
-
-📄 Licença
-
-
-
-Este projeto é distribuído sob a licença MIT.
-
-
-
-Por se tratar de um projeto derivado, respeita-se a licença do repositório original, que também é disponibilizado sob licença MIT.
-
-
-
-🙏 Créditos e Agradecimentos
-
-
-
-Este projeto foi desenvolvido com base no seguinte repositório:
-
-
-
-🔗 https://github.com/andrepfdev/placar-bjjcompetidor
-
-
-
-Agradecimentos ao autor original pela disponibilização pública do código.
-
-
-
-⚖️ Aviso Legal
-
-
-
-Este projeto é uma adaptação independente para uso da BJJ Family – Escola de Jiu-Jitsu.
-
-
-
-Não possui vínculo oficial com o projeto original.
-
-
-
-As modificações estruturais, visuais e arquiteturais foram realizadas para atender às necessidades específicas da escola.
-
-
-
-Bibliotecas de terceiros mantêm suas respectivas licenças (Font Awesome, Google Fonts, etc.).
-
+Consulte [`AGENTS.md`](AGENTS.md), [`docs/DEV_RULES.md`](docs/DEV_RULES.md) e a especificação v1 em [`docs/sdd/SPEC-v1-react-offline.md`](docs/sdd/SPEC-v1-react-offline.md).
