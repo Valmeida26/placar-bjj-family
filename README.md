@@ -1,18 +1,23 @@
 # 🥋 Placar BJJ Family — Desktop Offline (2 Telas)
 
-Aplicativo desktop **100% offline** em **React + TypeScript + Vite + Tailwind CSS + Electron**, desenvolvido para competições internas e externas da **BJJ Family – Escola de Jiu-Jitsu**.
+Aplicativo desktop **100% offline** em **React 19 + TypeScript + Vite + Tailwind CSS + Electron**, desenvolvido para competições internas e externas da **BJJ Family – Escola de Jiu-Jitsu**.
 
 ## Funcionalidades (v1)
 
 - **Duas Telas Sincronizadas em Tempo Real (Electron IPC)**:
-  - **Tela 1 (Controle do Juiz)**: placar, nomes dos atletas, logo menor, botões `+2/+3/+4` e `-2/-3/-4` com trava antes do início da luta, cronômetro com seleção de `5`, `3` e `2` minutos, Play/Pause, upload de chaves e seletor de lutas.
-  - **Tela 2 (Placar TV / Projetor)**: logo evidente e maior no centro, nomes e placares gigantes dos dois atletas e tempo de luta alinhado abaixo do logo (abre automaticamente em tela cheia no segundo monitor quando conectado).
-- **100% Offline**: Tailwind compilado localmente, fonte **Oswald** local, logo local, alerta sonoro `alerta_fim_luta.mp3` local e motor de leitura de PDF/OCR (`pdfjs-dist` + `tesseract.js` com modelo Português `por.traineddata.gz`) embutidos no instalador.
-- **Nomes Padrão**: Caso nenhum arquivo de chaves seja importado, exibe **`ATLETA 1`** e **`ATLETA 2`** por padrão.
-- **Lutas Casadas (Foto ou PDF Offline)**:
-  - Suba uma **Foto (PNG/JPG/WEBP)** ou **PDF** com as lutas casadas (`Atleta 1 x Atleta 2`).
-  - Tela de conferência lado a lado (arquivo original × lista editável de chaves).
-  - Campo seletor na Tela 1 para o juiz **escolher qualquer chave de luta**, navegar entre anterior/próxima e opção de **avanço automático ao zerar o placar**.
+  - **Tela 1 (Controle do Juiz)**: placar, nomes centralizados, botões `+2/+3/+4` e `-2/-3/-4` com trava pré-Play, cronômetro de `2`, `3` e `5` minutos, Play/Pause, fase da luta, checks rápidos (`✓`) para empate/finalização, avanço para `Próxima Luta` / `Próxima Chave` e gestão de chaves.
+  - **Tela 2 (Placar TV / Projetor)**: logo grande e evidente no centro, nomes e placares dos dois atletas, destaque `VENCEDOR` em `#FF6A0D`, relógio compacto e fase da luta (abre automaticamente em tela cheia no segundo monitor quando conectado).
+- **100% Offline e Instalável**:
+  - Tailwind compilado localmente, fonte **Oswald** local, logos locais, alerta sonoro `alerta_fim_luta.mp3` local e instalador **Windows NSIS (`.exe`)** pronto em `release-builds/`.
+  - Dados das chaves persistidos automaticamente em disco (sobrevivem a fechamento do app e reinício do PC).
+- **Chaveamento Espelhado (CBJJE / IBJJF + Absoluto)**:
+  - Chaves de **2 a 8 competidores** (incluindo regra de 3 atletas `Semifinal 1`/`Semifinal 2`, 2 bronzes automáticos em 4 atletas e Disputa de 3º Lugar em 5+).
+  - **Absoluto** (Livre e Cruzador) para **2 a 16 competidores**, BYEs simétricos, sorteio de ordem e importação automática de medalhistas.
+  - Edição de nomes preservando placares, vencedores e pódio já registrados.
+- **Portabilidade `.bjjfamily` (Windows ↔ Mac)**:
+  - **Baixar chave de luta** / **Importar chave de luta** em arquivo único `.bjjfamily` com seleção de chaves, modo substituir/adicionar e opção de zerar resultados ao transferir para outro tatame.
+- **Impressão Oficial do Campeonato em PDF (100% Offline)**:
+  - Sempre imprime a chave inicial limpa, com cabeçalho e logo, orientações a atletas/pais/convidados, chaves espelhadas em ordem (**A4 Paisagem automático** para 9–16 atletas), regras de W.O./conduta e assinatura vetorial **Abraão Falcão — Faixa Preta 2º Grau (CBJJE • IBJJF)**.
 
 ## Comandos
 
@@ -23,7 +28,7 @@ npm install
 # Rodar em modo desenvolvimento (Vite + Electron 2 telas)
 npm run dev
 
-# Executar testes unitários
+# Executar todos os testes unitários e de integração
 npm test
 
 # Gerar build de produção web/assets offline
@@ -38,4 +43,4 @@ npm run dist:mac
 
 ## Fluxo de Desenvolvimento e AI SDD
 
-Consulte [`docs/DEV_RULES.md`](docs/DEV_RULES.md) e as especificações em [`docs/sdd/`](docs/sdd/).
+Consulte [`AGENTS.md`](AGENTS.md), [`docs/DEV_RULES.md`](docs/DEV_RULES.md) e a especificação v1 em [`docs/sdd/SPEC-v1-react-offline.md`](docs/sdd/SPEC-v1-react-offline.md).
