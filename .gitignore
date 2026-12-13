@@ -1,9 +1,18 @@
 # Node modules
 node_modules/
 
-# Electron builder output
+# Build & Electron outputs
 dist/
 nsis/
+release-builds/
+
+# Copied runtime offline assets (generated from node_modules/assets)
+public/tesseract/
+public/tessdata/
+public/pdfjs/
+public/audio/
+public/fonts/
+public/img/
 
 # Logs
 *.log
